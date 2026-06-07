@@ -22,6 +22,7 @@ class WaterMarkCore:
         self.ca, self.hvd, = [np.array([])] * 3, [np.array([])] * 3  # 每个通道 dct 的结果
         self.ca_block = [np.array([])] * 3  # 每个 channel 存一个四维 array，代表四维分块后的结果
         self.ca_part = [np.array([])] * 3  # 四维分块后，有时因不整除而少一部分，self.ca_part 是少这一部分的 self.ca
+        self.ca_block_shape = None
 
         self.wm_size, self.block_num = 0, 0  # 水印的长度，原图片可插入信息的个数
         self.pool = AutoPool(mode=mode, processes=processes)
@@ -30,6 +31,8 @@ class WaterMarkCore:
         self.alpha = None  # 用于处理透明图
 
     def init_block_index(self):
+        if self.ca_block_shape is None:
+            raise ValueError("image is not initialized; call read_img before embed")
         self.block_num = self.ca_block_shape[0] * self.ca_block_shape[1]
         assert self.wm_size < self.block_num, IndexError(
             '最多可嵌入{}kb信息，多于水印的{}kb信息，溢出'.format(self.block_num / 1000, self.wm_size / 1000))

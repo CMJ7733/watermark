@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.md
+!README.md
+!README_*.md
+!**/README.md
+!**/README_*.md
