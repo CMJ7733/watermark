@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+.superpowers/
 *.md
 !README.md
 !README_*.md
